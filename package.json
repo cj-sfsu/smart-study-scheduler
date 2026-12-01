@@ -1,0 +1,27 @@
+{
+  "name": "smart-study-scheduler",
+  "version": "1.0.0",
+  "description": "A generative AI web application for personal task planning and scheduling.",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cj-sfsu/smart-study-scheduler.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cj-sfsu/smart-study-scheduler/issues"
+  },
+  "homepage": "https://github.com/cj-sfsu/smart-study-scheduler#readme",
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
