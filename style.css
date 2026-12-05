@@ -26,6 +26,7 @@ section {
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     flex: 1;
+    min-height: 550px;
 }
 
 form {
@@ -47,6 +48,8 @@ button {
     border: none;
     cursor: pointer;
     font-weight: bold;
+    margin-top: auto;
+    width: 100%;
 }
 
 button:hover {
@@ -61,4 +64,127 @@ button:hover {
     align-items: center;
     justify-content: center;
     color: #777;
+}
+
+.task-card {
+    background-color: #ffffff;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.task-card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #243041;
+}
+
+.task-card p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #64748b;
+    border-width: 6px;
+}
+
+.availability-section {
+    border-top: 1px solid #dce1e7;
+    margin-top: 15px;
+    padding-top: 16px;
+}
+
+.availability-section h3 {
+    font-size: 16px;
+    color: #243041;
+    margin: 0 0 12px;
+}
+
+.availability-section label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.availability-section input[type="time"] {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f8fafc;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    color: #243041;
+    margin-top: 0px;
+    margin-bottom: 12px;
+}
+
+.availability-section input[type="time"]:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.form-input {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+    /* margin-bottom: 6px; */
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #243041;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dce1e7;
+}
+
+#task-view {
+    height: 250px;
+    overflow-y: auto;
+}
+
+#task-view:empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#task-view:empty::before {
+    content: "No tasks added yet.";
+    color: #64748b;
+    font-size: 14px;
+}
+
+.input-section, .tasks-section {
+    display: flex;
+    flex-direction: column;
+}
+
+#task-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+#task-form button {
+    margin-top: 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#task-form input {
+    background-color: #f8fafc;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 14px;
+    color: #243041;
 }
