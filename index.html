@@ -3,73 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart-Study Scheduler</title>
+    <meta name="theme-color" content="#f6f7f2">
+    <title>Smart-Study — Plan your next good study session</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Smart-Study Scheduler</h1>
-        <p>AI-Powered Task Planning</p>
+    <header class="topbar">
+        <a class="brand" href="#top" aria-label="Smart-Study home"><span class="brand-mark">S</span><span>Smart-Study</span></a>
     </header>
 
-    <main>
-
-        <section class="input-section">
-            <h2>Add a New Task</h2>
-            <form id="task-form" class="form-group">
-
-                <div class="form-group">
-                    <label for="task-name" class="form-input">Task Name:</label>
-                    <input type="text" id="task-name" required>
-                </div>
-
-                <div class="form-group">
-                <label for="due-date" class="form-input">Due Date:</label>
-                <input type="date" id="due-date" required>
-                </div>
-
-                <div class="form-group">
-                <label for="effort" class="form-input">Estimated Effort (Hours):</label>
-                <input type="number" id="effort" min="0.5" step="0.5" required>
-                </div>
-
-                <div class="form-group">
-                <label for="importance" class="form-input">Importance:</label>
-                <input type="number" id="importance">
-                </div>
-
-                <button type="submit">Add Task</button>
-            </form>
-        </section>
-
-        <section class="tasks-section">
-            <h2>Your Tasks</h2>
-            
-            <div id="task-view"></div>
-
-            <div class="availability-section">
-                <form>
-                    <label for="start-time">Starting Time:</label>
-                    <input type="time" id="start-time">
-
-                    <label for="end-time">Ending Time:</label>
-                    <input type="time" id="end-time">
-                
-                </form>
+    <main id="top">
+        <section class="planner" id="planner" aria-label="Study planner">
+            <div class="section-heading">
+                <div><p class="eyebrow">LET’S GET ORGANIZED</p><h2>Your study plan</h2></div>
+                <p class="save-note" id="save-note" aria-live="polite">Your plan saves automatically</p>
             </div>
+            <div class="planner-grid">
+                <section class="panel add-panel" aria-labelledby="task-form-title">
+                    <div class="panel-heading"><span class="step-number">01</span><div><h3 id="task-form-title">Add a task</h3><p>Start with what’s on your mind.</p></div></div>
+                    <form id="task-form">
+                        <label for="task-name">Task name</label>
+                        <input type="text" id="task-name" placeholder="e.g. Biology chapter 4" maxlength="120" required>
+                        <div class="field-row">
+                            <div class="field"><label for="due-date">Due date</label><input type="date" id="due-date" required></div>
+                            <div class="field"><label for="effort">Time needed</label><div class="input-suffix"><input type="number" id="effort" min="0.5" max="100" step="0.5" placeholder="2" required><span>hrs</span></div></div>
+                        </div>
+                        <label for="importance">Priority</label>
+                        <select id="importance"><option value="3">High — needs attention</option><option value="2" selected>Medium — keep it moving</option><option value="1">Low — when I have time</option></select>
+                        <button class="button button-primary form-submit" id="task-submit" type="submit"><span aria-hidden="true">＋</span> Add to my list</button>
+                        <button class="cancel-edit" id="cancel-edit" type="button" hidden>Cancel editing</button>
+                    </form>
+                </section>
 
-            <button type="button" id="generate-schedule">Generate Schedule</button>
-
-        </section>
-
-        <section class="schedule-section">
-            <h2>Your Schedule</h2>
-            <div id="calendar-view">
-                <p class="placeholder-text">Enter a task above to let the AI build your schedule...</p>
+                <section class="panel tasks-panel" aria-labelledby="tasks-title">
+                    <div class="panel-heading"><span class="step-number">02</span><div><h3 id="tasks-title">Your tasks <span class="count-pill" id="task-count">0</span></h3><p>Change or remove anything anytime.</p></div></div>
+                    <div id="task-view" class="task-list" aria-live="polite"></div>
+                    <div class="availability">
+                        <div><h4>When are you free?</h4><p>Choose your daily study window.</p></div>
+                        <div class="time-fields"><label><span class="visually-hidden">Start time</span><input type="time" id="start-time" value="09:00" aria-label="Start time"></label><span class="time-dash">to</span><label><span class="visually-hidden">End time</span><input type="time" id="end-time" value="17:00" aria-label="End time"></label></div>
+                    </div>
+                    <button class="button button-dark" type="button" id="generate-schedule"><span>✨</span> Build my schedule</button>
+                    <p class="form-message" id="form-message" role="status"></p>
+                </section>
             </div>
         </section>
+
+        <section class="schedule-section" aria-labelledby="schedule-title">
+            <div class="section-heading schedule-heading"><div><p class="eyebrow">A PLAN THAT FITS YOUR DAY</p><h2 id="schedule-title">Your schedule</h2></div><span class="schedule-tag">Made for you <span aria-hidden="true">✦</span></span></div>
+            <div id="calendar-view" class="schedule-content" aria-live="polite"><div class="empty-schedule"><span class="empty-icon">✳</span><h3>Your next step starts here</h3><p>Add a few tasks, then build a schedule that gives each one a place.</p></div></div>
+        </section>
+        <footer><span class="brand-mark small">S</span><span>Small steps add up.</span><span class="footer-sparkle">✳</span></footer>
     </main>
-
     <script src="app.js"></script>
 </body>
 </html>
